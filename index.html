@@ -416,9 +416,7 @@ const IMAGES = {
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const pad = (n) => String(n).padStart(2, '0');
-const now = new Date();
-const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const TODAY = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()); // Eastern date, wherever the visitor is
 const LEAGUES = {all:'', nfl:'NFL', nba:'NBA', soccer:'soccer'};
 const minutes = (t) => { const m = /(\d+):(\d+) (AM|PM)/.exec(t); return m ? (m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2] : 0; };
 const details = (title, inner) => `<details class="card"><summary>${title}</summary><div class="in">${inner}</div></details>`;
